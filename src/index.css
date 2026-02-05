@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body{
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #ffd6e0, #ff8fab);
+  overflow: hidden;
+}
+
+/* Card */
+.card{
+  @apply bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-2xl
+  w-[92%] max-w-sm text-center border border-pink-200;
+}
+
+/* Inputs & buttons */
+.input{ @apply w-full p-3 mb-4 border rounded-xl outline-none; }
+.btn{ @apply w-full bg-pink-500 text-white p-3 rounded-xl hover:bg-pink-600 transition; }
+.option{ @apply w-full border p-3 mb-3 rounded-xl hover:bg-pink-100 transition; }
+
+/* Hearts */
+.heart{
+  position:absolute;
+  bottom:-40px;
+  width:18px;height:18px;
+  background:#ff3366;
+  transform:rotate(45deg);
+  animation:floatUp 10s linear infinite;
+}
+.heart::before,.heart::after{
+  content:"";
+  position:absolute;
+  width:18px;height:18px;
+  background:#ff3366;border-radius:50%;
+}
+.heart::before{top:-9px;left:0;}
+.heart::after{left:-9px;top:0;}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(45deg);opacity:1;}
+  100%{transform:translateY(-120vh) rotate(45deg);opacity:0;}
+}
